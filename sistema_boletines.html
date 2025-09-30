@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Boletines - Sutokial Arena</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: #0d0d0d;
+    padding: 20px;
+    text-align: center;
+}
+header h1 {
+    color: #ff4d4d;
+    margin: 0;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+input, button {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    background-color: #ff4d4d;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #ff9999;
+}
+.boletin {
+    background-color: #262626;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+.boletin img {
+    max-width: 100%;
+    border-radius: 5px;
+}
+.boletin h2 {
+    margin: 10px 0 5px 0;
+    color: #ffcc00;
+}
+.extracto {
+    color: #cccccc;
+}
+#adminPanel {
+    display: none;
+    background-color: #333;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+label { font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+    <h1>Sutokial Arena - Boletines</h1>
+</header>
+<div class="container">
+    <div id="login">
+        <h2>Admin Login</h2>
+        <input type="password" id="password" placeholder="Ingresa la contraseña">
+        <button onclick="login()">Ingresar</button>
+    </div>
+
+    <div id="adminPanel">
+        <h2>Panel de Administración</h2>
+        <button onclick="toggleForm()">Crear nuevo boletín</button>
+        <div id="formBoletin" style="display:none; margin-top:10px;">
+            <label>Título:</label>
+            <input type="text" id="titulo">
+            <label>Subtítulo:</label>
+            <input type="text" id="subtitulo">
+            <label>Imagen principal (URL):</label>
+            <input type="text" id="imagen">
+            <label>Miniatura (URL):</label>
+            <input type="text" id="miniatura">
+            <button onclick="crearBoletin()">Agregar Boletín</button>
+        </div>
+    </div>
+
+    <div id="listaBoletines"></div>
+</div>
+
+<script>
+const PASSWORD = "LosCompasitosStudios";
+let boletines = [];
+
+function login() {
+    const pass = document.getElementById("password").value;
+    if(pass === PASSWORD) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+    } else {
+        alert("Contraseña incorrecta");
+    }
+}
+
+function toggleForm() {
+    const form = document.getElementById("formBoletin");
+    form.style.display = form.style.display === "none" ? "block" : "none";
+}
+
+function crearBoletin() {
+    const titulo = document.getElementById("titulo").value;
+    const subtitulo = document.getElementById("subtitulo").value;
+    const imagen = document.getElementById("imagen").value;
+    const miniatura = document.getElementById("miniatura").value;
+
+    if(titulo && subtitulo && imagen && miniatura) {
+        boletines.push({titulo, subtitulo, imagen, miniatura});
+        actualizarLista();
+        document.getElementById("titulo").value = "";
+        document.getElementById("subtitulo").value = "";
+        document.getElementById("imagen").value = "";
+        document.getElementById("miniatura").value = "";
+        document.getElementById("formBoletin").style.display = "none";
+    } else {
+        alert("Todos los campos son obligatorios");
+    }
+}
+
+function actualizarLista() {
+    const lista = document.getElementById("listaBoletines");
+    lista.innerHTML = "";
+    boletines.forEach((b, i) => {
+        const div = document.createElement("div");
+        div.className = "boletin";
+        div.innerHTML = `
+            <img src="${b.miniatura}" alt="Boletín ${i+1}">
+            <h2>${b.titulo}</h2>
+            <p class="extracto">${b.subtitulo}</p>
+            <img src="${b.imagen}" alt="Imagen principal">
+        `;
+        lista.appendChild(div);
+    });
+}
+</script>
+</body>
+</html>
